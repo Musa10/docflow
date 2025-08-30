@@ -1,28 +1,23 @@
-import { Entity, PrimaryGeneratedColumn, Column } from 'typeorm';
+// users/user.entity.ts
+import { Entity, Column, PrimaryGeneratedColumn } from 'typeorm';
 
-export type UserRole = 'citizen' | 'employee' | 'admin';
-export type AuthProvider = 'uaepass' | 'ad';
-
-@Entity('users')
+@Entity()
 export class User {
   @PrimaryGeneratedColumn()
   id: number;
 
+  @Column({ unique: true, nullable: true })
+  uaepassId: string;
+
   @Column({ unique: true })
-  externalId: string; // Emirates ID (UAE Pass) OR AD GUID
-
-  @Column()
-  fullName: string;
-
-  @Column({ nullable: true })
   email: string;
 
-  @Column({ type: 'varchar', default: 'citizen' })
-  role: UserRole;
+  @Column()
+  name: string;
 
-  @Column({ type: 'varchar' })
-  authProvider: AuthProvider;
+  @Column({ nullable: true })
+  phone: string;
 
-  @Column({ type: 'boolean', default: true })
-  isActive: boolean;
+  @Column({nullable: true})
+  userRole: string
 }

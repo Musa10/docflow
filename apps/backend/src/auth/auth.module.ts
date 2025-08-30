@@ -6,8 +6,7 @@ import { JwtStrategy } from './jwt.strategy';
 import { RolesGuard } from './roles.guard';
 import { AuthService } from './auth.service';
 import { AuthController } from './auth.controller';
-import { UaepassStrategy } from './uaepass.strategy';
-import { AdStrategy } from './ad.strategy';
+import { UAEPassStrategy } from './uaepass.strategy';
 import { UsersModule } from '../users/users.module';
 
 
@@ -24,7 +23,7 @@ import { UsersModule } from '../users/users.module';
       }),
     })
   ],
-  providers: [AuthService, UaepassStrategy, AdStrategy, JwtStrategy, RolesGuard],
+  providers: [AuthService, UAEPassStrategy, JwtStrategy, RolesGuard],
   controllers: [AuthController],
 })
 export class AuthModule { }

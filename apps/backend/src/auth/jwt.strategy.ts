@@ -1,3 +1,4 @@
+// jwt.strategy.ts
 import { Injectable } from '@nestjs/common';
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
@@ -14,8 +15,11 @@ export class JwtStrategy extends PassportStrategy(Strategy) {
   }
 
   async validate(payload: any): Promise<User> {
-    // payload contains: { sub: userId, role, authProvider }
-    const user = await this.usersService.repo.findOne({ where: { id: payload.sub } });
+    // Use the public method instead of accessing private repo
+    const user = await this.usersService.findById(payload.sub);
+    if (!user) {
+      throw new Error('User not found');
+    }
     return user;
   }
 }

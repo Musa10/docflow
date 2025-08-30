@@ -1,44 +1,30 @@
-import { Injectable, NotFoundException } from '@nestjs/common';
+// users/users.service.ts
+import { Injectable } from '@nestjs/common';
 import { InjectRepository } from '@nestjs/typeorm';
 import { Repository } from 'typeorm';
-import { User, AuthProvider, UserRole } from './users.entity';
+import { User } from './users.entity';
 
 @Injectable()
 export class UsersService {
-  constructor(@InjectRepository(User) private repo: Repository<User>) {}
+  constructor(
+    @InjectRepository(User)
+    private usersRepository: Repository<User>,
+  ) {}
 
-  // Find a user by ID
-  async findById(id: number): Promise<User> {
-    const user = await this.repo.findOne({ where: { id } });
-    if (!user) {
-      throw new NotFoundException(`User with ID ${id} not found`);
-    }
-    return user;
+  async findByUAEPassId(uaepassId: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { uaepassId } });
   }
 
-  // Find a user by externalId + authProvider
-  async findByExternalId(externalId: string, provider: AuthProvider) {
-    return this.repo.findOne({ where: { externalId, authProvider: provider } });
+  async findByEmail(email: string): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { email } });
   }
 
-  // Create or update user after login
-  async findOrCreate(data: {
-    externalId: string;
-    fullName: string;
-    email?: string;
-    role: UserRole;
-    authProvider: AuthProvider;
-  }): Promise<User> {
-    let user = await this.findByExternalId(data.externalId, data.authProvider);
+  async create(userData: Partial<User>): Promise<User> {
+    const user = this.usersRepository.create(userData);
+    return this.usersRepository.save(user);
+  }
 
-    if (!user) {
-      user = this.repo.create(data);
-    } else {
-      // update changed fields
-      user.fullName = data.fullName;
-      if (data.email) user.email = data.email;
-    }
-
-    return this.repo.save(user);
+  async findById(id: number): Promise<User | null> {
+    return this.usersRepository.findOne({ where: { id } });
   }
 }
