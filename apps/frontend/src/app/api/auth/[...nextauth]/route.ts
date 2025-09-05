@@ -1,4 +1,3 @@
-import { compare } from 'bcryptjs'
 
 import NextAuth from 'next-auth'
 import type { AuthOptions } from 'next-auth'
@@ -38,7 +37,6 @@ export const authOptions: AuthOptions = {
       },
 
       async authorize(credentials) {
-        console.log(credentials)
         if (!credentials?.email || !credentials?.password) return null
 
         // Lookup user in Supabase
@@ -47,8 +45,7 @@ export const authOptions: AuthOptions = {
           .select('*')
           .eq('email', credentials.email)
           .single()
-        console.log({ user, error })
-        // console.log(user)
+
         if (error || !user) return null
 
         // Verify password

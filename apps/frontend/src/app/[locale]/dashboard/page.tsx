@@ -1,17 +1,10 @@
 // app/dashboard/page.tsx
 "use client";
 
-import { useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 
 export default function DashboardPage() {
   const router = useRouter();
-
-  // Simple placeholder for fetching protected data
-  useEffect(() => {
-    // You would typically fetch user-specific data here
-    console.log('User is on dashboard');
-  }, []);
 
   const handleLogout = () => {
     // In a real app, you'd also call a logout API endpoint to invalidate the token
